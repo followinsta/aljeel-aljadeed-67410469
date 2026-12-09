@@ -139,7 +139,7 @@ const InvestorDashboard = () => {
     const startDate = new Date(investor.subscription_start_date);
     const today = new Date();
     const passed = Math.floor((today.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
-    return Math.max(0, passed);
+    return Math.min(investor.subscription_duration_days, Math.max(0, passed));
   };
 
   if (loading) {

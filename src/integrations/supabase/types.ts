@@ -543,6 +543,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      generate_daily_profits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_current_user_email: {
         Args: Record<PropertyKey, never>
         Returns: string
