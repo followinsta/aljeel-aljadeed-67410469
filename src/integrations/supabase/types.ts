@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "13.0.5"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           location: string | null
           rating: number | null
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           content: string
@@ -54,6 +55,7 @@ export type Database = {
           is_paid: boolean
           paid_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           profit_amount: number
           profit_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cumulative_profit?: number
@@ -149,6 +152,7 @@ export type Database = {
           withdraw_button_enabled: boolean
           withdraw_button_text: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_enable_withdraw_after_24h?: boolean
           bank_account_number?: string | null
@@ -230,6 +234,7 @@ export type Database = {
           package_number: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -288,6 +293,7 @@ export type Database = {
           updated_at: string
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           account_holder_name?: string | null
           account_number?: string | null
@@ -355,6 +361,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -405,6 +412,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -436,6 +444,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
@@ -467,6 +476,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id?: string | null
@@ -515,6 +525,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -532,7 +543,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_current_user_email: { Args: never; Returns: string }
+      get_current_user_email: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
